@@ -1,0 +1,146 @@
+import {
+  StreetSegment,
+  SchoolProximity,
+  ParkingZone,
+} from '../models/parking.model';
+
+export const MELUN_PARKING_SEGMENTS: StreetSegment[] = [
+  {
+    id: 'rue-louis-beaunier',
+    name: 'Rue Louis Beaunier',
+    // devant / près du lycée
+    coordinates: [
+      [48.54518738441289, 2.658567475118544],
+      [48.543902363630245, 2.655752070168885],
+    ],
+    capacity: 30,
+    schoolProximity: SchoolProximity.ADJACENT,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.CENTRE,
+  },
+  {
+    id: 'rue-louis-beaunier',
+    name: 'Rue Louis Beaunier',
+    coordinates: [
+      [48.545157442546746, 2.6541314220064316],
+      [48.543912344500725, 2.6557483011358],
+    ],
+    capacity: 14,
+    schoolProximity: SchoolProximity.ADJACENT,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.CENTRE,
+  },
+  {
+    id: 'rue-emile-leclerc',
+    name: 'Rue Emile Leclerc',
+    coordinates: [
+      [48.544599395168575, 2.6528074689547325],
+      [48.54510092452396, 2.6540549910801894],
+    ],
+    capacity: 8,
+    schoolProximity: SchoolProximity.ADJACENT,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.EST,
+  },
+  {
+    id: 'rue-emile-leclerc2',
+    name: 'Rue Emile Leclerc',
+    coordinates: [
+      [48.54516330344951, 2.6539569984056817],
+      [48.54466676507246, 2.6527886242096352],
+    ],
+    capacity: 14,
+    schoolProximity: SchoolProximity.ADJACENT,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.EST,
+  },
+  {
+    id: 'rue-edmond-michelet',
+    name: 'Rue Edmond Michelet',
+    coordinates: [
+      [48.54617367948598, 2.657972609150067],
+      [48.5461339428082, 2.657798856357806],
+      [48.54547096310764, 2.6584875492434934],
+      [48.54554416318564, 2.6586328697606567],
+      [48.54617367948598, 2.657972609150067],
+    ],
+    capacity: 30,
+    schoolProximity: SchoolProximity.ADJACENT,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.EST,
+  },
+  {
+    id: 'rue-de-sampigny',
+    name: 'Rue de Sampigny',
+    coordinates: [
+      [48.5443993747102, 2.657115903319173],
+      [48.54350888863292, 2.6586851318547806],
+    ],
+    capacity: 14,
+    schoolProximity: SchoolProximity.NEAR,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.CENTRE,
+  },
+  {
+    id: 'rue-de-la-chasse',
+    name: 'Rue de la Chasse',
+    coordinates: [
+      [48.54470663330502, 2.6520735015395545],
+      [48.54463463132467, 2.6522943477054572],
+      [48.544578058268286, 2.6521944675299234],
+      [48.54470663330502, 2.6520735015395545],
+    ],
+    capacity: 5,
+    schoolProximity: SchoolProximity.FAR,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.OUEST,
+  },
+  {
+    id: 'av-du-general-patton',
+    name: 'Av. du Général Patton',
+    coordinates: [
+      [48.545317308210834, 2.651839704145709],
+      [48.54498670003535, 2.6522203679966796],
+    ],
+    capacity: 5,
+    schoolProximity: SchoolProximity.FAR,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.NORD,
+  },
+  {
+    id: 'Av-du-Treizième-Dragons',
+    name: 'Av. du Treizième Dragons',
+    coordinates: [
+      [48.54584540931659, 2.6519033300091404],
+      [48.545082424858876, 2.652251966799694],
+    ],
+    capacity: 9,
+    schoolProximity: SchoolProximity.MODERATE,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.NORD,
+  },
+  {
+    id: 'Av-du-Treizième-Dragons',
+    name: 'Av. du Treizième Dragons',
+    coordinates: [
+      [48.54480869732242, 2.6526338880382103],
+      [48.54476029999625, 2.6527069919753843],
+    ],
+    capacity: 2,
+    schoolProximity: SchoolProximity.NEAR,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.EST,
+  },
+  {
+    id: 'Av-du-Treizième-Dragons',
+    name: 'Av. du Treizième Dragons',
+    coordinates: [
+      [48.544191010547806, 2.6529336141302156],
+      [48.54190779345674, 2.6556159135020447],
+    ],
+    capacity: 30,
+    schoolProximity: SchoolProximity.FAR,
+    nearestSchool: 'Lycée Saint-Aspais',
+    zone: ParkingZone.SUD,
+  },
+];

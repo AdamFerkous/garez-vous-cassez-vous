@@ -1,17 +1,84 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>Info</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Légende -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Légende</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="legend-row">
+        <span class="legend-color" style="background:#4CAF50"></span>
+        <span>Disponible (&lt; 50% occupé)</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-color" style="background:#FF9800"></span>
+        <span>Modéré (50-80% occupé)</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-color" style="background:#F44336"></span>
+        <span>Saturé (&gt; 80% occupé)</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <!-- Slider horaire -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Heure de simulation : {{ currentHour }}h</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-range
+        [min]="0"
+        [max]="23"
+        [step]="1"
+        [value]="currentHour"
+        [pin]="true"
+        [pinFormatter]="pinFormatter"
+        (ionInput)="onHourChange($event)"
+      >
+        <ion-note slot="start">0h</ion-note>
+        <ion-note slot="end">23h</ion-note>
+      </ion-range>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Résumé -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Résumé</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="summary-row">
+        <ion-badge color="success">{{ summary.available }}</ion-badge>
+        <span>rues disponibles</span>
+      </div>
+      <div class="summary-row">
+        <ion-badge color="warning">{{ summary.moderate }}</ion-badge>
+        <span>rues modérées</span>
+      </div>
+      <div class="summary-row">
+        <ion-badge color="danger">{{ summary.saturated }}</ion-badge>
+        <span>rues saturées</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Liste des rues -->
+  <ion-list>
+    @for (item of streets; track item.segment.id) {
+      <ion-item>
+        <span class="street-dot" [style.background]="item.availability.color" slot="start"></span>
+        <ion-label>
+          <h2>{{ item.segment.name }}</h2>
+          <p>{{ getLevelLabel(item.availability.level) }} — {{ item.availability.estimatedFreeSpots }}/{{ item.segment.capacity }} places libres</p>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
 </ion-content>
+

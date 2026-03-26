@@ -1,17 +1,62 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    <ion-title>Paramètres</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Réglage de l'heure -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Heure de simulation</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-toggle
+            [checked]="useRealTime"
+            (ionChange)="onToggleRealTime($event)"
+          >
+            Utiliser l'heure actuelle
+          </ion-toggle>
+        </ion-item>
+      </ion-list>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+      @if (!useRealTime) {
+        <ion-range
+          [min]="0"
+          [max]="23"
+          [step]="1"
+          [value]="manualHour"
+          [pin]="true"
+          [pinFormatter]="pinFormatter"
+          (ionInput)="onManualHourChange($event)"
+        >
+          <ion-note slot="start">0h</ion-note>
+          <ion-note slot="end">23h</ion-note>
+        </ion-range>
+        <p class="manual-hour-label">Heure sélectionnée : {{ manualHour }}h</p>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <!-- À propos -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>À propos</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>
+        <strong>Parking Étudiant Melun</strong> est une application qui aide les étudiants
+        à trouver du stationnement de rue près de leurs établissements scolaires à Melun (77).
+      </p>
+      <p>
+        Les données de disponibilité sont <strong>simulées</strong> en fonction de l'heure
+        et de la proximité des écoles. Elles ne reflètent pas la disponibilité réelle en temps réel.
+      </p>
+      <p>
+        <small>Construit avec Ionic, Angular et Leaflet. Données cartographiques OpenStreetMap.</small>
+      </p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

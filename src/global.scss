@@ -35,3 +35,39 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+// ── MapLibre + Ionic fixes ──
+
+// Prevent dark mode from inverting the map canvas
+.maplibregl-map,
+.maplibregl-canvas,
+.maplibregl-ctrl {
+  filter: none !important;
+}
+
+// Force popup lisible (texte noir sur fond blanc) quel que soit le thème
+.maplibregl-popup-content {
+  color: #222 !important;
+  background: #fff !important;
+  filter: none !important;
+}
+
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: #fff !important;
+}
+.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: #fff !important;
+}
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: #fff !important;
+}
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: #fff !important;
+}
+
+// School marker
+.school-marker {
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
